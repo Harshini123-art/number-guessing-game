@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #42275a);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #ffd369;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        button {
+            padding: 13px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #ffd369;
+            color: #222;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffb703;
+            transform: scale(1.05);
+        }
+
+        input {
+            padding: 13px;
+            width: 70%;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        #gamePage {
+            display: none;
+        }
+
+        #message {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffd369;
+            margin: 20px;
+        }
+
+        .number {
+            font-size: 55px;
+            margin: 15px;
+        }
+
+        .small {
+            font-size: 14px;
+            color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HOME PAGE -->
+
+    <div class="container" id="homePage">
+
+        <div class="number">🎮</div>
+
+        <h1>NUMBER GUESSING GAME</h1>
+
+        <p>Welcome to the Number Guessing Game!</p>
+
+        <p>
+            The computer will select a secret number
+            between 0 and 50.
+            Use the clues to find the correct number.
+        </p>
+
+        <button onclick="startGame()">
+            START GAME
+        </button>
+
+        <p class="small">
+            Think Smart • Guess Right • Have Fun!
+        </p>
+
+    </div>
+
+
+    <!-- GAME PAGE -->
+
+    <div class="container" id="gamePage">
+
+        <h1>GUESS THE NUMBER!</h1>
+
+        <p>
+            Computer has selected a number between 0 and 50.
+        </p>
+
+        <p>Enter your guess below:</p>
+
+        <input
+            type="number"
+            id="guessInput"
+            min="0"
+            max="50"
+            placeholder="Enter 0 - 50"
+        >
+
+        <br>
+
+        <button onclick="checkGuess()">
+            SUBMIT GUESS
+        </button>
+
+        <button onclick="revealNumber()">
+            DROP
+        </button>
+
+        <div id="message">
+            Good Luck!
+        </div>
+
+        <button onclick="restartGame()">
+            PLAY AGAIN
+        </button>
+
+        <button onclick="goHome()">
+            HOME
+        </button>
+
+    </div>
+
+
+    <script>
+
+        let number;
+        let gameOver = false;
+
+        // START GAME
+
+        function startGame() {
+
+            document.getElementById("homePage").style.display = "none";
+
+            document.getElementById("gamePage").style.display = "block";
+
+            number = Math.floor(Math.random() * 51);
+
+            gameOver = false;
+
+            document.getElementById("message").innerHTML =
+                "Good Luck! Find the number.";
+
+            document.getElementById("guessInput").value = "";
+
+            document.getElementById("guessInput").disabled = false;
+
+        }
+
+
+        // CHECK GUESS
+
+        function checkGuess() {
+
+            if (gameOver) {
+                return;
+            }
+
+            let guess = document.getElementById("guessInput").value;
+
+            if (guess === "") {
+                document.getElementById("message").innerHTML =
+                    "Please enter a number!";
+                return;
+            }
+
+            guess = Number(guess);
+
+            if (guess < 0 || guess > 50 || !Number.isInteger(guess)) {
+                document.getElementById("message").innerHTML =
+                    "Enter a whole number between 0 and 50!";
+                return;
+            }
+
+            if (guess < number) {
+
+                document.getElementById("message").innerHTML =
+                    "⬆️ The number is ABOVE your guess!";
+
+            }
+
+            else if (guess > number) {
+
+                document.getElementById("message").innerHTML =
+                    "⬇️ The number is BELOW your guess!";
+
+            }
+
+            else {
+
+                document.getElementById("message").innerHTML =
+                    "🎉 Correct! You found the number!";
+
+                gameOver = true;
+
+                document.getElementById("guessInput").disabled = true;
+
+            }
+
+        }
+
+
+        // DROP OPTION
+
+        function revealNumber() {
+
+            if (gameOver) {
+                return;
+            }
+
+            document.getElementById("message").innerHTML =
+                "The computer's number is: " + number;
+
+            gameOver = true;
+
+            document.getElementById("guessInput").disabled = true;
+
+        }
+
+
+        // RESTART GAME
+
+        function restartGame() {
+
+            startGame();
+
+        }
+
+
+        // GO TO HOME PAGE
+
+        function goHome() {
+
+            document.getElementById("gamePage").style.display = "none";
+
+            document.getElementById("homePage").style.display = "block";
+
+            gameOver = true;
+
+        }
+
+    </script>
+
+</body>
+</html>
